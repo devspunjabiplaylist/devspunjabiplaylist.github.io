@@ -633,7 +633,11 @@ function renderArtists() {
         artistCheckbox.type = 'checkbox';
         artistCheckbox.className = 'artist-checkbox';
         artistCheckbox.dataset.artistId = artist.id;
+        const plusOverlay = document.createElement('span');
+        plusOverlay.className = 'plus-overlay';
+        plusOverlay.textContent = '+';
         checkboxWrap.appendChild(artistCheckbox);
+        checkboxWrap.appendChild(plusOverlay);
 
         header.appendChild(photo);
         header.appendChild(info);
@@ -703,21 +707,27 @@ function toggleAlbumSelection(albumId, isSelected) {
 }
 
 function updateArtistCheckbox(checkbox, albums) {
+    const wrap = checkbox.closest('.artist-checkbox-wrap');
+
     if (!albums || albums.length === 0) {
         checkbox.checked = false;
         checkbox.indeterminate = false;
+        if (wrap) wrap.classList.remove('indeterminate');
         return;
     }
     const selectedCount = albums.filter(a => state.selectedAlbums.includes(a.id)).length;
     if (selectedCount === 0) {
         checkbox.checked = false;
         checkbox.indeterminate = false;
+        if (wrap) wrap.classList.remove('indeterminate');
     } else if (selectedCount === albums.length) {
         checkbox.checked = true;
         checkbox.indeterminate = false;
+        if (wrap) wrap.classList.remove('indeterminate');
     } else {
         checkbox.checked = false;
         checkbox.indeterminate = true;
+        if (wrap) wrap.classList.add('indeterminate');
     }
 }
 
