@@ -1,0 +1,25 @@
+{
+  "artists": [
+    {
+      "id": "diljit",
+      "name": "Diljit Dosanjh",
+      "photo": "diljit.jpg",
+      "birthday": "6 January 1984",
+      "file": "diljit.json"
+    },
+    {
+      "id": "aujla",
+      "name": "Karan Aujla",
+      "photo": "aujla.jpg",
+      "birthday": "18 January 1997",
+      "file": "aujla.json"
+    },
+    {
+      "id": "sukha",
+      "name": "Sukha",
+      "photo": "sukha.jpg",
+      "birthday": "2 September 2003",
+      "file": "sukha.json"
+    }
+  ]
+}
