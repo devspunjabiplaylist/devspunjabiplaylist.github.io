@@ -409,6 +409,11 @@ function setupHomePage() {
         homeSearchTypeLabel.textContent = state.homeSearchPreference === 'album' ? 'Albums' : 'Artists';
     }
 
+    const welcomeName = document.getElementById('home-welcome-name');
+    if (welcomeName && state.settings.name) {
+        welcomeName.textContent = state.settings.name;
+    }
+
     setupHomeSearch();
     setupSelectButtons();
     loadArtists();
