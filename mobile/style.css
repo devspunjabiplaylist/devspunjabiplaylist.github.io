@@ -782,7 +782,8 @@ body.dark-mode #song-duration {
     display: flex;
 }
 
-#search-input {
+#search-input,
+#home-search-input {
     flex: 1;
     padding: 10px 36px 10px 12px;
     border: 2px solid #ddd;
@@ -794,7 +795,8 @@ body.dark-mode #song-duration {
     width: 100%;
 }
 
-body.dark-mode #search-input {
+body.dark-mode #search-input,
+body.dark-mode #home-search-input {
     background-color: #333333;
     color: #ffffff;
     border-color: #555555;
