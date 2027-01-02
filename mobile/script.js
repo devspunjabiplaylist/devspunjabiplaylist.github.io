@@ -1058,7 +1058,7 @@ function displayLibraryFromSelection() {
     albumList.innerHTML = '';
 
     if (!state.songsData || state.songsData.albums.length === 0) {
-        albumList.innerHTML = '<p>Select what music you\'d like to listen to.</p>';
+        albumList.innerHTML = '<p>Select artists or albums from the home page to see them here.</p>';
         return;
     }
 
