@@ -332,6 +332,28 @@ body.dark-mode .artist-meta {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+}
+
+.artist-checkbox-wrap .plus-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    pointer-events: none;
+    display: none;
+    line-height: 1;
+}
+
+.artist-checkbox-wrap.indeterminate .plus-overlay {
+    display: block;
+}
+
+.artist-checkbox-wrap.indeterminate .artist-checkbox {
+    accent-color: #158edd;
 }
 
 /* Checkbox styling */
