@@ -541,7 +541,7 @@ function setupSelectButtons() {
 }
 
 function loadArtists() {
-    fetch('data/artists.json')
+    fetch('../data/artists.json')
         .then(response => {
             if (!response.ok) throw new Error('Failed to load artists.json');
             return response.json();
@@ -549,7 +549,7 @@ function loadArtists() {
         .then(data => {
             state.artistsData = data.artists;
             return Promise.all(data.artists.map(artist =>
-                fetch(`data/${artist.file}`)
+                fetch(`../data/${artist.file}`)
                     .then(r => r.json())
                     .then(catalogue => {
                         state.artistCatalogues[artist.id] = catalogue;
@@ -609,7 +609,7 @@ function renderArtists() {
 
         const photo = document.createElement('img');
         photo.className = 'artist-photo';
-        photo.src = `images/artists/${artist.photo}`;
+        photo.src = `../images/artists/${artist.photo}`;
         photo.alt = artist.name;
         photo.onerror = function() {
             this.style.visibility = 'hidden';
@@ -898,7 +898,6 @@ function setupLibrary() {
         state.searchPreference = savedSearchPref;
     }
 
-    // Restore selected albums from storage
     const savedSelected = localStorage.getItem('punjabi_selected_albums');
     if (savedSelected) {
         try {
@@ -990,12 +989,12 @@ function setupLibrary() {
 // ============================================
 
 function loadSelectedCatalogues() {
-    return fetch('data/artists.json')
+    return fetch('../data/artists.json')
         .then(r => r.json())
         .then(index => {
             state.artistsData = index.artists;
             return Promise.all(index.artists.map(artist =>
-                fetch(`data/${artist.file}`)
+                fetch(`../data/${artist.file}`)
                     .then(r => r.json())
                     .then(catalogue => {
                         state.artistCatalogues[artist.id] = catalogue;
@@ -1051,7 +1050,6 @@ function displayLibraryFromSelection() {
     const query = state.searchQuery || '';
     const searchType = state.searchPreference || 'song';
 
-    // Group by artist
     const byArtist = {};
     state.songsData.albums.forEach(album => {
         if (!byArtist[album.artistId]) {
@@ -1063,7 +1061,6 @@ function displayLibraryFromSelection() {
         byArtist[album.artistId].albums.push(album);
     });
 
-    // Sort artists alphabetically
     const artistIds = Object.keys(byArtist).sort((a, b) =>
         sortAlpha(byArtist[a].artistName, byArtist[b].artistName)
     );
@@ -1099,7 +1096,7 @@ function displayLibraryFromSelection() {
 
             const albumArt = document.createElement('img');
             albumArt.className = 'album-art';
-            albumArt.src = `images/album-covers/${album.artistId}/${album.cover}`;
+            albumArt.src = `../images/album-covers/${album.artistId}/${album.cover}`;
             albumArt.alt = album.name;
             albumArt.onerror = function() {
                 this.src = '';
@@ -1191,7 +1188,7 @@ function playSongById(songId, rebuildQueue = true) {
         state.player.audio.pause();
     }
 
-    state.player.audio.src = `audio/${foundAlbum.artistId}/${foundSong.audio}`;
+    state.player.audio.src = `../audio/${foundAlbum.artistId}/${foundSong.audio}`;
     state.player.audio.load();
     state.player.audio.currentTime = 0;
 
@@ -1206,7 +1203,7 @@ function playSongById(songId, rebuildQueue = true) {
 
     const playIcon = document.getElementById('play-icon');
     if (playIcon) {
-        playIcon.src = 'images/icons/pause.png';
+        playIcon.src = '../images/icons/pause.png';
     }
 
     state.player.audio.play().catch(error => {
@@ -1383,7 +1380,7 @@ function handleSongEnded() {
             state.player.isPlaying = false;
             const playIcon = document.getElementById('play-icon');
             if (playIcon) {
-                playIcon.src = 'images/icons/play.png';
+                playIcon.src = '../images/icons/play.png';
             }
             return;
         }
@@ -1822,22 +1819,22 @@ function setupPlayerControls() {
 
     if (shuffleIcon) {
         if (state.player.shuffle) {
-            shuffleIcon.src = 'images/icons/shuffle-on.png';
+            shuffleIcon.src = '../images/icons/shuffle-on.png';
         } else {
-            shuffleIcon.src = 'images/icons/shuffle-off.png';
+            shuffleIcon.src = '../images/icons/shuffle-off.png';
         }
     }
 
     if (loopIcon) {
         switch(state.player.loop) {
             case 'off':
-                loopIcon.src = 'images/icons/loop-off.png';
+                loopIcon.src = '../images/icons/loop-off.png';
                 break;
             case 'on':
-                loopIcon.src = 'images/icons/loop-on.png';
+                loopIcon.src = '../images/icons/loop-on.png';
                 break;
             case 'single':
-                loopIcon.src = 'images/icons/loop-single.png';
+                loopIcon.src = '../images/icons/loop-single.png';
                 break;
         }
     }
@@ -1853,11 +1850,11 @@ function setupPlayerControls() {
 
             if (state.player.isPlaying) {
                 state.player.audio.play();
-                playIcon.src = 'images/icons/pause.png';
+                playIcon.src = '../images/icons/pause.png';
                 startProgressUpdate();
             } else {
                 state.player.audio.pause();
-                playIcon.src = 'images/icons/play.png';
+                playIcon.src = '../images/icons/play.png';
                 stopProgressUpdate();
             }
         });
@@ -1869,9 +1866,9 @@ function setupPlayerControls() {
             savePlayerState();
 
             if (state.player.shuffle) {
-                shuffleIcon.src = 'images/icons/shuffle-on.png';
+                shuffleIcon.src = '../images/icons/shuffle-on.png';
             } else {
-                shuffleIcon.src = 'images/icons/shuffle-off.png';
+                shuffleIcon.src = '../images/icons/shuffle-off.png';
             }
 
             if (state.player.currentSong) {
@@ -1892,13 +1889,13 @@ function setupPlayerControls() {
 
             switch(state.player.loop) {
                 case 'off':
-                    loopIcon.src = 'images/icons/loop-off.png';
+                    loopIcon.src = '../images/icons/loop-off.png';
                     break;
                 case 'on':
-                    loopIcon.src = 'images/icons/loop-on.png';
+                    loopIcon.src = '../images/icons/loop-on.png';
                     break;
                 case 'single':
-                    loopIcon.src = 'images/icons/loop-single.png';
+                    loopIcon.src = '../images/icons/loop-single.png';
                     break;
             }
         });
@@ -1914,7 +1911,7 @@ function setupPlayerControls() {
                         state.player.isPlaying = true;
                         const playIcon = document.getElementById('play-icon');
                         if (playIcon) {
-                            playIcon.src = 'images/icons/pause.png';
+                            playIcon.src = '../images/icons/pause.png';
                         }
                     }
                 }
@@ -1947,7 +1944,7 @@ function setupPlayerControls() {
                         state.player.isPlaying = true;
                         const playIcon = document.getElementById('play-icon');
                         if (playIcon) {
-                            playIcon.src = 'images/icons/pause.png';
+                            playIcon.src = '../images/icons/pause.png';
                         }
                     }
                 }
