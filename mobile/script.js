@@ -6,7 +6,6 @@ const state = {
     settings: {
         name: '',
         theme: 'light',
-        musicService: 'spotify',
         rewindSeconds: 10,
         forwardSeconds: 10
     },
@@ -27,7 +26,6 @@ const state = {
     isFirstVisit: true,
     currentPage: 'games',
     searchPreference: 'song',
-    sortPreference: 'name',
     searchQuery: '',
     homeSearchPreference: 'artist',
     homeSearchQuery: '',
@@ -272,7 +270,6 @@ function updateDotPosition() {
 function setupSettingsPage() {
     const nameInput = document.getElementById('user-name');
     const themeToggle = document.getElementById('theme-toggle');
-    const serviceBtns = document.querySelectorAll('.service-btn');
     const rewindBtns = document.querySelectorAll('#rewind-setting .sec-btn');
     const forwardBtns = document.querySelectorAll('#forward-setting .sec-btn');
     const saveBtn = document.getElementById('save-settings');
@@ -289,13 +286,6 @@ function setupSettingsPage() {
             themeToggle.classList.remove('active');
         }
     }
-
-    serviceBtns.forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.dataset.service === state.settings.musicService) {
-            btn.classList.add('active');
-        }
-    });
 
     rewindBtns.forEach(btn => {
         btn.classList.remove('active');
@@ -326,15 +316,6 @@ function setupSettingsPage() {
             saveSettings();
         });
     }
-
-    serviceBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            serviceBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            state.settings.musicService = this.dataset.service;
-            saveSettings();
-        });
-    });
 
     rewindBtns.forEach(btn => {
         btn.addEventListener('click', function() {
@@ -382,7 +363,6 @@ function setupSettingsPage() {
                     state.settings = {
                         name: '',
                         theme: 'light',
-                        musicService: 'spotify',
                         rewindSeconds: 10,
                         forwardSeconds: 10
                     };
@@ -772,26 +752,6 @@ function setupMainPage() {
             }
         }, 300);
     });
-
-    if (state.songsData && state.player.queue.length === 0) {
-        const lastSong = localStorage.getItem('punjabi_last_song');
-        if (lastSong) {
-            try {
-                const parsed = JSON.parse(lastSong);
-                for (const album of state.songsData.albums) {
-                    for (const song of album.songs) {
-                        if (song.id === parsed.id) {
-                            buildQueueWithStartingSong(song);
-                            return;
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-        if (state.songsData.albums.length > 0 && state.songsData.albums[0].songs.length > 0) {
-            buildQueueWithStartingSong(state.songsData.albums[0].songs[0]);
-        }
-    }
 }
 
 // ============================================
@@ -929,7 +889,7 @@ function setupPopup() {
 }
 
 // ============================================
-// LIBRARY  (still old logic for now)
+// LIBRARY - SELECTED ALBUMS ONLY
 // ============================================
 
 function setupLibrary() {
@@ -938,30 +898,28 @@ function setupLibrary() {
         state.searchPreference = savedSearchPref;
     }
 
-    const savedSortPref = localStorage.getItem('punjabi_sort_pref');
-    if (savedSortPref) {
-        state.sortPreference = savedSortPref;
-    }
-
-    const playlistLink = document.getElementById('playlist-link');
-    if (playlistLink) {
-        playlistLink.textContent = 'Open playlist in Spotify';
-        playlistLink.href = 'https://open.spotify.com/playlist/7wpwVCg2XdzCdp1NgI3JUh?si=fa2e328bed4e448d';
+    // Restore selected albums from storage
+    const savedSelected = localStorage.getItem('punjabi_selected_albums');
+    if (savedSelected) {
+        try {
+            state.selectedAlbums = JSON.parse(savedSelected);
+        } catch (e) {
+            state.selectedAlbums = [];
+        }
     }
 
     const searchToggle = document.getElementById('search-toggle');
     const searchMenu = document.getElementById('search-menu');
     const searchTypeLabel = document.getElementById('search-type-label');
 
-    const sortToggle = document.getElementById('sort-toggle');
-    const sortMenu = document.getElementById('sort-menu');
-    const sortTypeLabel = document.getElementById('sort-type-label');
+    if (searchTypeLabel) {
+        searchTypeLabel.textContent = state.searchPreference === 'album' ? 'Albums' : 'Songs';
+    }
 
     if (searchToggle && searchMenu) {
         searchToggle.addEventListener('click', function(e) {
             e.stopPropagation();
             searchMenu.classList.toggle('show');
-            if (sortMenu) sortMenu.classList.remove('show');
         });
 
         searchMenu.querySelectorAll('li').forEach(item => {
@@ -969,52 +927,33 @@ function setupLibrary() {
                 const type = this.dataset.searchType;
                 state.searchPreference = type;
                 localStorage.setItem('punjabi_search_pref', type);
+                if (searchTypeLabel) {
+                    searchTypeLabel.textContent = type === 'album' ? 'Albums' : 'Songs';
+                }
                 searchMenu.classList.remove('show');
 
                 const searchInput = document.getElementById('search-input');
                 if (searchInput) {
                     searchInput.value = '';
-                    state.searchQuery = '';
-                    if (state.songsData) {
-                        displayLibrary(state.songsData);
-                    }
                 }
+                state.searchQuery = '';
+                const searchClear = document.getElementById('search-clear');
+                if (searchClear) searchClear.classList.remove('visible');
+                displayLibraryFromSelection();
             });
         });
-    }
 
-    if (sortToggle && sortMenu) {
-        sortToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            sortMenu.classList.toggle('show');
-            if (searchMenu) searchMenu.classList.remove('show');
-        });
-
-        sortMenu.querySelectorAll('li').forEach(item => {
-            item.addEventListener('click', function() {
-                const type = this.dataset.sortType;
-                state.sortPreference = type;
-                localStorage.setItem('punjabi_sort_pref', type);
-                sortMenu.classList.remove('show');
-
-                if (state.songsData) {
-                    displayLibrary(state.songsData);
-                }
-            });
+        document.addEventListener('click', function() {
+            searchMenu.classList.remove('show');
         });
     }
-
-    document.addEventListener('click', function() {
-        if (searchMenu) searchMenu.classList.remove('show');
-        if (sortMenu) sortMenu.classList.remove('show');
-    });
 
     const searchInput = document.getElementById('search-input');
     const searchClear = document.getElementById('search-clear');
 
     if (searchInput) {
         searchInput.addEventListener('input', function() {
-            performSearch(this.value);
+            state.searchQuery = cleanText(this.value);
 
             if (searchClear) {
                 if (this.value.length > 0) {
@@ -1023,6 +962,8 @@ function setupLibrary() {
                     searchClear.classList.remove('visible');
                 }
             }
+
+            displayLibraryFromSelection();
         });
     }
 
@@ -1034,134 +975,184 @@ function setupLibrary() {
             searchInput.value = '';
             state.searchQuery = '';
             searchClear.classList.remove('visible');
-
-            if (state.songsData) {
-                displayLibrary(state.songsData);
-            }
-
+            displayLibraryFromSelection();
             searchInput.focus();
         });
     }
 
-    loadSongs().then(data => {
-        if (data) {
-            displayLibrary(data);
-        }
+    loadSelectedCatalogues().then(() => {
+        displayLibraryFromSelection();
     });
 }
 
-function displayLibrary(data) {
+// ============================================
+// LOAD SELECTED ARTISTS' CATALOGUES
+// ============================================
+
+function loadSelectedCatalogues() {
+    return fetch('data/artists.json')
+        .then(r => r.json())
+        .then(index => {
+            state.artistsData = index.artists;
+            return Promise.all(index.artists.map(artist =>
+                fetch(`data/${artist.file}`)
+                    .then(r => r.json())
+                    .then(catalogue => {
+                        state.artistCatalogues[artist.id] = catalogue;
+                    })
+                    .catch(() => {})
+            ));
+        })
+        .then(() => {
+            rebuildSongsData();
+        })
+        .catch(error => {
+            console.error('Error loading artists:', error);
+        });
+}
+
+function rebuildSongsData() {
+    const selectedAlbums = state.selectedAlbums || [];
+
+    const albums = [];
+    state.artistsData.forEach(artist => {
+        const catalogue = state.artistCatalogues[artist.id];
+        if (!catalogue || !catalogue.albums) return;
+
+        catalogue.albums.forEach(album => {
+            if (selectedAlbums.includes(album.id)) {
+                albums.push({
+                    ...album,
+                    artistId: artist.id,
+                    artistName: artist.name
+                });
+            }
+        });
+    });
+
+    state.songsData = { albums };
+}
+
+function displayLibraryFromSelection() {
     const albumList = document.getElementById('album-list');
     if (!albumList) return;
 
+    if (state.artistsData && state.artistCatalogues) {
+        rebuildSongsData();
+    }
+
     albumList.innerHTML = '';
 
-    const savedSortPref = localStorage.getItem('punjabi_sort_pref');
-    if (savedSortPref) {
-        state.sortPreference = savedSortPref;
+    if (!state.songsData || state.songsData.albums.length === 0) {
+        albumList.innerHTML = '<p>Select what music you\'d like to listen to.</p>';
+        return;
     }
 
     const query = state.searchQuery || '';
     const searchType = state.searchPreference || 'song';
 
-    let filteredAlbums = [...data.albums];
-
-    if (query) {
-        if (searchType === 'song') {
-            filteredAlbums = filteredAlbums.map(album => {
-                const matchingSongs = album.songs.filter(song => {
-                    const cleanSongTitle = cleanText(song.title);
-                    return cleanSongTitle.includes(query);
-                });
-                return { ...album, songs: matchingSongs };
-            }).filter(album => album.songs.length > 0);
-        } else {
-            filteredAlbums = filteredAlbums.filter(album => {
-                const cleanAlbumName = cleanText(album.name);
-                return cleanAlbumName.includes(query);
-            });
+    // Group by artist
+    const byArtist = {};
+    state.songsData.albums.forEach(album => {
+        if (!byArtist[album.artistId]) {
+            byArtist[album.artistId] = {
+                artistName: album.artistName,
+                albums: []
+            };
         }
-    }
+        byArtist[album.artistId].albums.push(album);
+    });
 
-    let sortedAlbums = filteredAlbums;
+    // Sort artists alphabetically
+    const artistIds = Object.keys(byArtist).sort((a, b) =>
+        sortAlpha(byArtist[a].artistName, byArtist[b].artistName)
+    );
 
-    if (state.sortPreference === 'date') {
-        sortedAlbums.sort((a, b) => {
-            const dateA = new Date(a.releaseDate);
-            const dateB = new Date(b.releaseDate);
-            return dateB - dateA;
-        });
-    } else {
-        sortedAlbums.sort((a, b) => {
-            const cleanA = a.name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-            const cleanB = b.name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-            return cleanA.localeCompare(cleanB);
-        });
-    }
+    artistIds.forEach(artistId => {
+        const group = byArtist[artistId];
 
-    sortedAlbums.forEach(album => {
-        const albumContainer = document.createElement('div');
-        albumContainer.className = 'album-container';
+        let albums = [...group.albums].sort((a, b) => sortAlpha(a.name, b.name));
 
-        const header = document.createElement('div');
-        header.className = 'album-header';
+        if (query) {
+            if (searchType === 'song') {
+                albums = albums.map(album => {
+                    const matchingSongs = album.songs.filter(song =>
+                        cleanText(song.title).includes(query)
+                    );
+                    return { ...album, songs: matchingSongs };
+                }).filter(album => album.songs.length > 0);
+            } else {
+                albums = albums.filter(album =>
+                    cleanText(album.name).includes(query)
+                );
+            }
+        }
 
-        const albumArt = document.createElement('img');
-        albumArt.className = 'album-art';
-        albumArt.src = `images/album-covers/${album.cover}`;
-        albumArt.alt = album.name;
-        albumArt.onerror = function() {
-            this.src = '';
-            this.style.display = 'none';
-        };
+        if (albums.length === 0) return;
 
-        const albumInfo = document.createElement('div');
-        albumInfo.className = 'album-info';
-        albumInfo.innerHTML = `
-            <div class="album-name">${album.name}</div>
-            <div class="album-meta">${album.songs.length} songs • ${album.releaseDate}</div>
-        `;
+        albums.forEach(album => {
+            const albumContainer = document.createElement('div');
+            albumContainer.className = 'album-container';
 
-        header.appendChild(albumArt);
-        header.appendChild(albumInfo);
-        albumContainer.appendChild(header);
+            const header = document.createElement('div');
+            header.className = 'album-header';
 
-        const table = document.createElement('table');
-        table.className = 'song-table';
+            const albumArt = document.createElement('img');
+            albumArt.className = 'album-art';
+            albumArt.src = `images/album-covers/${album.artistId}/${album.cover}`;
+            albumArt.alt = album.name;
+            albumArt.onerror = function() {
+                this.src = '';
+                this.style.display = 'none';
+            };
 
-        const thead = document.createElement('thead');
-        thead.innerHTML = `
-            <tr>
-                <th>#</th>
-                <th>Song</th>
-                <th>Duration</th>
-            </tr>
-        `;
-        table.appendChild(thead);
-
-        const tbody = document.createElement('tbody');
-        album.songs.forEach(song => {
-            const tr = document.createElement('tr');
-            const durationMinutes = Math.floor(song.duration / 60);
-            const durationSeconds = song.duration % 60;
-            const durationFormatted = `${durationMinutes}:${durationSeconds.toString().padStart(2, '0')}`;
-
-            tr.innerHTML = `
-                <td>${song.track}</td>
-                <td class="song-name" data-song-id="${song.id}">${song.title}</td>
-                <td>${durationFormatted}</td>
+            const albumInfo = document.createElement('div');
+            albumInfo.className = 'album-info';
+            albumInfo.innerHTML = `
+                <div class="album-name">${album.name}</div>
+                <div class="album-meta">${album.artistName} • ${album.songs.length} songs • ${album.releaseDate}</div>
             `;
-            tbody.appendChild(tr);
+
+            header.appendChild(albumArt);
+            header.appendChild(albumInfo);
+            albumContainer.appendChild(header);
+
+            const table = document.createElement('table');
+            table.className = 'song-table';
+
+            const thead = document.createElement('thead');
+            thead.innerHTML = `
+                <tr>
+                    <th>#</th>
+                    <th>Song</th>
+                    <th>Duration</th>
+                </tr>
+            `;
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            album.songs.forEach(song => {
+                const tr = document.createElement('tr');
+                const durationMinutes = Math.floor(song.duration / 60);
+                const durationSeconds = song.duration % 60;
+                const durationFormatted = `${durationMinutes}:${durationSeconds.toString().padStart(2, '0')}`;
+
+                tr.innerHTML = `
+                    <td>${song.track}</td>
+                    <td class="song-name" data-song-id="${song.id}">${song.title}</td>
+                    <td>${durationFormatted}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            albumContainer.appendChild(table);
+            albumList.appendChild(albumContainer);
         });
-        table.appendChild(tbody);
-        albumContainer.appendChild(table);
-        albumList.appendChild(albumContainer);
     });
 
     document.querySelectorAll('.song-name').forEach(element => {
         element.addEventListener('click', function() {
-            const songId = this.dataset.songId;
-            playSongById(songId);
+            playSongById(this.dataset.songId);
         });
     });
 }
@@ -1200,7 +1191,7 @@ function playSongById(songId, rebuildQueue = true) {
         state.player.audio.pause();
     }
 
-    state.player.audio.src = `audio/${foundSong.audio}`;
+    state.player.audio.src = `audio/${foundAlbum.artistId}/${foundSong.audio}`;
     state.player.audio.load();
     state.player.audio.currentTime = 0;
 
@@ -1275,17 +1266,17 @@ function buildQueue() {
         album.songs.forEach(song => {
             allSongs.push({
                 ...song,
-                albumName: album.name
+                albumName: album.name,
+                artistName: album.artistName
             });
         });
     });
 
     allSongs.sort((a, b) => {
-        const cleanA = a.albumName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-        const cleanB = b.albumName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-        if (cleanA !== cleanB) {
-            return cleanA.localeCompare(cleanB);
-        }
+        const artistCmp = sortAlpha(a.artistName, b.artistName);
+        if (artistCmp !== 0) return artistCmp;
+        const albumCmp = sortAlpha(a.albumName, b.albumName);
+        if (albumCmp !== 0) return albumCmp;
         return a.track - b.track;
     });
 
@@ -1325,30 +1316,18 @@ function buildQueueWithStartingSong(startingSong) {
             allSongs.push({
                 ...song,
                 albumName: album.name,
-                releaseDate: album.releaseDate
+                artistName: album.artistName
             });
         });
     });
 
-    if (state.sortPreference === 'date') {
-        allSongs.sort((a, b) => {
-            const dateA = new Date(a.releaseDate);
-            const dateB = new Date(b.releaseDate);
-            if (dateA.getTime() !== dateB.getTime()) {
-                return dateB - dateA;
-            }
-            return a.track - b.track;
-        });
-    } else {
-        allSongs.sort((a, b) => {
-            const cleanA = a.albumName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-            const cleanB = b.albumName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-            if (cleanA !== cleanB) {
-                return cleanA.localeCompare(cleanB);
-            }
-            return a.track - b.track;
-        });
-    }
+    allSongs.sort((a, b) => {
+        const artistCmp = sortAlpha(a.artistName, b.artistName);
+        if (artistCmp !== 0) return artistCmp;
+        const albumCmp = sortAlpha(a.albumName, b.albumName);
+        if (albumCmp !== 0) return albumCmp;
+        return a.track - b.track;
+    });
 
     if (state.player.shuffle) {
         const startIndex = allSongs.findIndex(song => song.id === startingSong.id);
@@ -1479,14 +1458,6 @@ function loadLastPlayedSong() {
             console.error('Error loading last song:', e);
         }
     }
-}
-
-function performSearch(query) {
-    if (!state.songsData) return;
-
-    state.searchQuery = cleanText(query);
-
-    displayLibrary(state.songsData);
 }
 
 // ============================================
@@ -2082,30 +2053,6 @@ function setupScrollTracking() {
             state.scrollPositions.settings = window.scrollY;
         });
     }
-}
-
-// ============================================
-// LOAD SONGS FROM JSON
-// ============================================
-
-function loadSongs() {
-    return fetch('data/diljit.json')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Failed to load diljit.json');
-            }
-            return response.json();
-        })
-        .then(data => {
-            // Convert per-artist format to the shape the old library expects
-            state.songsData = { albums: data.albums || [] };
-            console.log('Songs loaded successfully:', (data.albums || []).length, 'albums');
-            return state.songsData;
-        })
-        .catch(error => {
-            console.error('Error loading songs:', error);
-            return null;
-        });
 }
 
 // ============================================
