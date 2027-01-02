@@ -265,6 +265,21 @@ body.dark-mode .select-btn:hover {
     background-color: #1a3a5a;
 }
 
+.home-welcome {
+    margin-bottom: 6px;
+}
+
+.home-instruction {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+body.dark-mode .home-instruction {
+    color: #999999;
+}
+
 /* Artist cards - reuse album container look */
 .artist-container {
     background-color: #f8f8f8;
