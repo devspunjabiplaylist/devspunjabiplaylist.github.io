@@ -1,0 +1,91 @@
+{
+  "artist": "sukha",
+  "name": "Sukha",
+  "albums": [
+    {
+      "id": "sukha-2003",
+      "name": "2003",
+      "releaseDate": "19 July 2024",
+      "cover": "2003.jpg",
+      "songs": [
+        { "id": "sukha-2003-1", "title": "Ask 'Em", "track": 1, "duration": 0, "audio": "sukha-ask-em.mp3", "lyrics": "" },
+        { "id": "sukha-2003-2", "title": "Credentials", "track": 2, "duration": 0, "audio": "sukha-credentials.mp3", "lyrics": "" },
+        { "id": "sukha-2003-3", "title": "Dass Jatta", "track": 3, "duration": 0, "audio": "sukha-dass-jatta.mp3", "lyrics": "" },
+        { "id": "sukha-2003-4", "title": "Heat", "track": 4, "duration": 0, "audio": "sukha-heat.mp3", "lyrics": "" },
+        { "id": "sukha-2003-5", "title": "Hey Luv", "track": 5, "duration": 0, "audio": "sukha-hey-luv.mp3", "lyrics": "" },
+        { "id": "sukha-2003-6", "title": "In My Feels", "track": 6, "duration": 0, "audio": "sukha-in-my-feels.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "sukha-blink-twice",
+      "name": "BLINK TWICE",
+      "releaseDate": "13 November 2026",
+      "cover": "blink-twice.jpg",
+      "songs": [
+        { "id": "sukha-blink-twice-1", "title": "Ban", "track": 1, "duration": 0, "audio": "sukha-ban.mp3", "lyrics": "" },
+        { "id": "sukha-blink-twice-2", "title": "Jatt Vigde", "track": 2, "duration": 0, "audio": "sukha-jatt-vigde.mp3", "lyrics": "" },
+        { "id": "sukha-blink-twice-3", "title": "Pretty Privilege", "track": 3, "duration": 0, "audio": "sukha-pretty-privilege.mp3", "lyrics": "" },
+        { "id": "sukha-blink-twice-4", "title": "Road Trips", "track": 4, "duration": 0, "audio": "sukha-road-trips.mp3", "lyrics": "" },
+        { "id": "sukha-blink-twice-5", "title": "Speed", "track": 5, "duration": 0, "audio": "sukha-speed.mp3", "lyrics": "" },
+        { "id": "sukha-blink-twice-6", "title": "What Else?", "track": 6, "duration": 0, "audio": "sukha-what-else.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "sukha-by-any-means",
+      "name": "By Any Means",
+      "releaseDate": "28 March 2025",
+      "cover": "by-any-means.jpg",
+      "songs": [
+        { "id": "sukha-by-any-means-1", "title": "Day & Night", "track": 1, "duration": 0, "audio": "sukha-day-and-night.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-2", "title": "Dil Dardeh", "track": 2, "duration": 0, "audio": "sukha-dil-dardeh.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-3", "title": "Janu Janu", "track": 3, "duration": 0, "audio": "sukha-janu-janu.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-4", "title": "On The Loose", "track": 4, "duration": 0, "audio": "sukha-on-the-loose.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-5", "title": "Pind Pehra", "track": 5, "duration": 0, "audio": "sukha-pind-pehra.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-6", "title": "Punjaban", "track": 6, "duration": 0, "audio": "sukha-punjaban.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-7", "title": "Regions", "track": 7, "duration": 0, "audio": "sukha-regions.mp3", "lyrics": "" },
+        { "id": "sukha-by-any-means-8", "title": "Zehri", "track": 8, "duration": 0, "audio": "sukha-zehri.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "sukha-rumour-has-it",
+      "name": "RUMOUR HAS IT",
+      "releaseDate": "27 March 2026",
+      "cover": "rumour-has-it.jpg",
+      "songs": [
+        { "id": "sukha-rumour-has-it-1", "title": "Body Language", "track": 1, "duration": 0, "audio": "sukha-body-language.mp3", "lyrics": "" },
+        { "id": "sukha-rumour-has-it-2", "title": "Double Up", "track": 2, "duration": 0, "audio": "sukha-double-up.mp3", "lyrics": "" },
+        { "id": "sukha-rumour-has-it-3", "title": "Top Spot", "track": 3, "duration": 0, "audio": "sukha-top-spot.mp3", "lyrics": "" },
+        { "id": "sukha-rumour-has-it-4", "title": "Wang", "track": 4, "duration": 0, "audio": "sukha-wang.mp3", "lyrics": "" },
+        { "id": "sukha-rumour-has-it-5", "title": "Who's That Girl?", "track": 5, "duration": 0, "audio": "sukha-whos-that-girl.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "sukha-switchin-lanes",
+      "name": "Switchin' Lanes",
+      "releaseDate": "26 May 2023",
+      "cover": "switchin-lanes.jpg",
+      "songs": [
+        { "id": "sukha-switchin-lanes-1", "title": "Links", "track": 1, "duration": 0, "audio": "sukha-links.mp3", "lyrics": "" },
+        { "id": "sukha-switchin-lanes-2", "title": "Making Moves", "track": 2, "duration": 0, "audio": "sukha-making-moves.mp3", "lyrics": "" },
+        { "id": "sukha-switchin-lanes-3", "title": "Obsession", "track": 3, "duration": 0, "audio": "sukha-obsession.mp3", "lyrics": "" },
+        { "id": "sukha-switchin-lanes-4", "title": "On Sight", "track": 4, "duration": 0, "audio": "sukha-on-sight.mp3", "lyrics": "" },
+        { "id": "sukha-switchin-lanes-5", "title": "Switchin' Lanes", "track": 5, "duration": 0, "audio": "sukha-switchin-lanes.mp3", "lyrics": "" },
+        { "id": "sukha-switchin-lanes-6", "title": "Tere Bina", "track": 6, "duration": 0, "audio": "sukha-tere-bina.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "sukha-undisputed",
+      "name": "UNDISPUTED",
+      "releaseDate": "17 November 2023",
+      "cover": "undisputed.jpg",
+      "songs": [
+        { "id": "sukha-undisputed-1", "title": "21 Questions", "track": 1, "duration": 0, "audio": "sukha-21-questions.mp3", "lyrics": "" },
+        { "id": "sukha-undisputed-2", "title": "8 Asle", "track": 2, "duration": 0, "audio": "sukha-8-asle.mp3", "lyrics": "" },
+        { "id": "sukha-undisputed-3", "title": "Armed", "track": 3, "duration": 0, "audio": "sukha-armed.mp3", "lyrics": "" },
+        { "id": "sukha-undisputed-4", "title": "Godfather", "track": 4, "duration": 0, "audio": "sukha-godfather.mp3", "lyrics": "" },
+        { "id": "sukha-undisputed-5", "title": "Roll With Me", "track": 5, "duration": 0, "audio": "sukha-roll-with-me.mp3", "lyrics": "" },
+        { "id": "sukha-undisputed-6", "title": "Troublesome", "track": 6, "duration": 0, "audio": "sukha-troublesome.mp3", "lyrics": "" }
+      ]
+    }
+  ]
+}
