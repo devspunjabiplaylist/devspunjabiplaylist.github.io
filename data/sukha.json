@@ -18,7 +18,7 @@
     },
     {
       "id": "sukha-blink-twice",
-      "name": "BLINK TWICE",
+      "name": "Blink Twice",
       "releaseDate": "13 November 2026",
       "cover": "blink-twice.jpg",
       "songs": [
@@ -48,7 +48,7 @@
     },
     {
       "id": "sukha-rumour-has-it",
-      "name": "RUMOUR HAS IT",
+      "name": "Rumour Has It",
       "releaseDate": "27 March 2026",
       "cover": "rumour-has-it.jpg",
       "songs": [
@@ -75,7 +75,7 @@
     },
     {
       "id": "sukha-undisputed",
-      "name": "UNDISPUTED",
+      "name": "Undisputed",
       "releaseDate": "17 November 2023",
       "cover": "undisputed.jpg",
       "songs": [
