@@ -1,0 +1,166 @@
+<!-- ============================================ -->
+<!-- MOBILE VERSION - MAIN.HTML                   -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Main - Dev's Punjabi Playlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="has-player">
+    <!-- Sticky Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="nav-item" data-page="home">
+                <img src="images/icons/home.png" alt="Home" class="nav-icon">
+            </a>
+            <a href="#games" class="nav-item active-text" data-page="games">Games</a>
+            <a href="#library" class="nav-item" data-page="library">Library</a>
+            <a href="#lyrics" class="nav-item" data-page="lyrics">Lyrics</a>
+            <a href="settings.html" class="nav-item" data-page="settings">
+                <img src="images/icons/settings.png" alt="Settings" class="nav-icon">
+            </a>
+            <div class="slider-dot" id="slider-dot"></div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Games Section -->
+        <section id="games" class="page-section active">
+            <h2>Games</h2>
+            <div id="games-container">
+                <p>Games coming soon...</p>
+            </div>
+        </section>
+
+        <!-- Library Section -->
+        <section id="library" class="page-section">
+            <h2>Library</h2>
+            <div id="library-container">
+                <a href="https://open.spotify.com/playlist/7wpwVCg2XdzCdp1NgI3JUh?si=fa2e328bed4e448d" id="playlist-link" target="_blank">Open playlist in Spotify</a>
+
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="search-input" placeholder="Search...">
+                        <button type="button" id="search-clear" class="search-clear-btn">×</button>
+                    </div>
+                    <div class="search-dropdown" id="search-dropdown">
+                        <button class="dropdown-toggle" id="search-toggle">
+                            <span id="search-type-label">Songs</span>
+                            <img src="images/icons/dropdown.png" alt="Dropdown" class="dropdown-icon">
+                        </button>
+                        <ul class="dropdown-menu" id="search-menu">
+                            <li data-search-type="song">Songs</li>
+                            <li data-search-type="album">Albums</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="album-list">
+                    <p>No songs loaded yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lyrics Section -->
+        <section id="lyrics" class="page-section">
+            <h2 id="lyrics-song-title">Select a song first</h2>
+            <div class="lyrics-controls">
+                <span class="sync-label">Autoscroll</span>
+                <button type="button" class="info-icon" id="sync-info">i</button>
+                <div class="toggle-switch" id="sync-toggle">
+                    <div class="toggle-knob"></div>
+                </div>
+                <div class="info-box" id="sync-info-box">
+                    <p><strong>Autoscroll ON</strong></p>
+                    <p>Lyrics stay focused on the current line. Scrolling and tapping are disabled.</p>
+                    <p><strong>Autoscroll OFF</strong></p>
+                    <p>You can scroll freely. Tap any line to jump to that part of the song.</p>
+                </div>
+            </div>
+            <div id="lyrics-container">
+                <p id="lyrics-text">Select a song from the Library to see lyrics here.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Player Controls - Only on main.html -->
+    <div id="player-wrapper">
+        <!-- Progress Bar - Top edge of player -->
+        <div id="progress-wrapper">
+            <div id="progress-border-fill"></div>
+            <div id="progress-dot"></div>
+        </div>
+        <div id="player-controls">
+            <!-- Top Row: Time | Song Name | Duration -->
+            <div class="player-row-top">
+                <span id="current-time">0:00</span>
+                <span id="current-song-name">-</span>
+                <span id="song-duration">0:00</span>
+            </div>
+            <!-- Bottom Row: Shuffle | Prev | Rew | Play | Fwd | Next | Loop -->
+            <div class="player-row-bottom">
+                <button id="shuffle-btn" class="player-btn">
+                    <img src="images/icons/shuffle-off.png" alt="Shuffle" id="shuffle-icon">
+                </button>
+                <button id="prev-btn" class="player-btn">
+                    <img src="images/icons/previous.png" alt="Previous">
+                </button>
+                <button id="rewind-btn" class="player-btn">
+                    <img src="images/icons/rewind.png" alt="Rewind">
+                </button>
+                <button id="play-btn" class="player-btn play-btn-large">
+                    <img src="images/icons/play.png" alt="Play" id="play-icon">
+                </button>
+                <button id="forward-btn" class="player-btn">
+                    <img src="images/icons/forward.png" alt="Forward">
+                </button>
+                <button id="next-btn" class="player-btn">
+                    <img src="images/icons/next.png" alt="Next">
+                </button>
+                <button id="loop-btn" class="player-btn">
+                    <img src="images/icons/loop-off.png" alt="Loop" id="loop-icon">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup - Music Stop Warning -->
+    <div id="popup-overlay">
+        <div id="popup-box">
+            <p id="popup-message">Music will stop playing. Are you sure you want to leave?</p>
+            <div id="popup-buttons">
+                <button id="popup-continue">Continue</button>
+                <button id="popup-stay">Stay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Popup - Single Button -->
+    <div id="alert-overlay">
+        <div id="alert-box">
+            <p id="alert-message"></p>
+            <div id="alert-buttons">
+                <button id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Popup - Two Button -->
+    <div id="confirm-overlay">
+        <div id="confirm-box">
+            <p id="confirm-message"></p>
+            <div id="confirm-buttons">
+                <button id="confirm-yes">Yes</button>
+                <button id="confirm-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
