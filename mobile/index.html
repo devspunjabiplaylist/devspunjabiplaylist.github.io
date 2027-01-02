@@ -1,29 +1,89 @@
+<!-- ============================================ -->
+<!-- MOBILE VERSION - INDEX.HTML                  -->
+<!-- ============================================ -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Dev's Punjabi Playlist</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            font-family: Arial, sans-serif;
-            background: #121212;
-            color: #ffffff;
-            text-align: center;
-            padding: 20px;
-        }
-        h1 { margin: 0 0 8px 0; font-size: 24px; }
-        p { margin: 0; color: #999999; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Dev's Punjabi Playlist</h1>
-    <p>Mobile version — coming soon.</p>
+<body class="no-player">
+    <!-- Sticky Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="nav-item active-text" data-page="home">
+                <img src="images/icons/home.png" alt="Home" class="nav-icon">
+            </a>
+            <a href="main.html#games" class="nav-item" data-page="games">Games</a>
+            <a href="main.html#library" class="nav-item" data-page="library">Library</a>
+            <a href="main.html#lyrics" class="nav-item" data-page="lyrics">Lyrics</a>
+            <a href="settings.html" class="nav-item" data-page="settings">
+                <img src="images/icons/settings.png" alt="Settings" class="nav-icon">
+            </a>
+            <div class="slider-dot" id="slider-dot"></div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section id="home-content">
+            <!-- Search row -->
+            <div class="home-search-row">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="home-search-input" placeholder="Search...">
+                        <button type="button" id="home-search-clear" class="search-clear-btn">×</button>
+                    </div>
+                    <div class="search-dropdown" id="home-search-dropdown">
+                        <button class="dropdown-toggle" id="home-search-toggle">
+                            <span id="home-search-type-label">Artists</span>
+                            <img src="images/icons/dropdown.png" alt="Dropdown" class="dropdown-icon">
+                        </button>
+                        <ul class="dropdown-menu" id="home-search-menu">
+                            <li data-search-type="artist">Artists</li>
+                            <li data-search-type="album">Albums</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Select All / Unselect All -->
+            <div class="select-buttons-row" id="select-buttons-row">
+                <button type="button" id="select-all-btn" class="select-btn">Select all</button>
+                <button type="button" id="unselect-all-btn" class="select-btn">Unselect all</button>
+            </div>
+
+            <!-- Artist List -->
+            <div id="artist-list">
+                <p>Loading artists...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alert Popup - Single Button -->
+    <div id="alert-overlay">
+        <div id="alert-box">
+            <p id="alert-message"></p>
+            <div id="alert-buttons">
+                <button id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Popup - Two Button -->
+    <div id="confirm-overlay">
+        <div id="confirm-box">
+            <p id="confirm-message"></p>
+            <div id="confirm-buttons">
+                <button id="confirm-yes">Yes</button>
+                <button id="confirm-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
