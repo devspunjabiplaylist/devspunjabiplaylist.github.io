@@ -1,0 +1,122 @@
+<!-- ============================================ -->
+<!-- MOBILE VERSION - SETTINGS.HTML               -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Settings - Dev's Punjabi Playlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="no-player">
+    <!-- Sticky Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="nav-item" data-page="home">
+                <img src="images/icons/home.png" alt="Home" class="nav-icon">
+            </a>
+            <a href="main.html#games" class="nav-item" data-page="games">Games</a>
+            <a href="main.html#library" class="nav-item" data-page="library">Library</a>
+            <a href="main.html#lyrics" class="nav-item" data-page="lyrics">Lyrics</a>
+            <a href="settings.html" class="nav-item active-text" data-page="settings">
+                <img src="images/icons/settings.png" alt="Settings" class="nav-icon">
+            </a>
+            <div class="slider-dot" id="slider-dot"></div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section id="settings-content">
+            <h1>Settings</h1>
+
+            <div class="settings-group" id="name-setting">
+                <label for="user-name">Your Name</label>
+                <input type="text" id="user-name" placeholder="Enter your name" required>
+                <div class="help-box" id="help-name">
+                    <span class="help-arrow">⬆</span>
+                    <p>Enter your name here. This will be used to personalise your experience on the website.</p>
+                </div>
+            </div>
+
+            <div class="settings-group" id="theme-setting">
+                <label>Theme</label>
+                <div class="toggle-container">
+                    <span class="toggle-label">Light</span>
+                    <div class="toggle-switch" id="theme-toggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span class="toggle-label">Dark</span>
+                </div>
+                <div class="help-box" id="help-theme">
+                    <span class="help-arrow">⬆</span>
+                    <p>Switch between Light mode (white background, black text) and Dark mode (dark background, white text).</p>
+                </div>
+            </div>
+
+            <div class="settings-group" id="rewind-setting">
+                <label>Rewind Seconds</label>
+                <div class="seconds-selector">
+                    <button class="sec-btn" data-seconds="5">5s</button>
+                    <button class="sec-btn active" data-seconds="10">10s</button>
+                    <button class="sec-btn" data-seconds="15">15s</button>
+                </div>
+                <div class="help-box" id="help-rewind">
+                    <span class="help-arrow">⬆</span>
+                    <p>Set how many seconds to rewind when you press the rewind button on the player.</p>
+                </div>
+            </div>
+
+            <div class="settings-group" id="forward-setting">
+                <label>Forward Seconds</label>
+                <div class="seconds-selector">
+                    <button class="sec-btn" data-seconds="5">5s</button>
+                    <button class="sec-btn active" data-seconds="10">10s</button>
+                    <button class="sec-btn" data-seconds="15">15s</button>
+                </div>
+                <div class="help-box" id="help-forward">
+                    <span class="help-arrow">⬆</span>
+                    <p>Set how many seconds to forward when you press the forward button on the player.</p>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button id="save-settings" class="btn-primary">Save Settings</button>
+                <button id="reset-settings" class="btn-danger">Reset All Data</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Settings Page Only -->
+    <footer>
+        <div class="footer-content">
+            <p>Suggestions, mistakes, feedback or appreciation - feel free to contact me at: <a href="mailto:devspunjabiplaylist@gmail.com">devspunjabiplaylist@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Alert Popup - Single Button -->
+    <div id="alert-overlay">
+        <div id="alert-box">
+            <p id="alert-message"></p>
+            <div id="alert-buttons">
+                <button id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Popup - Two Button -->
+    <div id="confirm-overlay">
+        <div id="confirm-box">
+            <p id="confirm-message"></p>
+            <div id="confirm-buttons">
+                <button id="confirm-yes">Yes</button>
+                <button id="confirm-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
