@@ -1,0 +1,124 @@
+{
+  "artist": "aujla",
+  "name": "Karan Aujla",
+  "albums": [
+    {
+      "id": "aujla-aujla-szn-1",
+      "name": "AUJLA SZN 1",
+      "releaseDate": "25 September 2026",
+      "cover": "aujla-szn-1.jpg",
+      "songs": [
+        { "id": "aujla-aujla-szn-1-1", "title": "Ashke", "track": 1, "duration": 0, "audio": "aujla-ashke.mp3", "lyrics": "" },
+        { "id": "aujla-aujla-szn-1-2", "title": "Aujla Szn", "track": 2, "duration": 0, "audio": "aujla-aujla-szn.mp3", "lyrics": "" },
+        { "id": "aujla-aujla-szn-1-3", "title": "Rap Killa", "track": 3, "duration": 0, "audio": "aujla-rap-killa.mp3", "lyrics": "" },
+        { "id": "aujla-aujla-szn-1-4", "title": "Real Bad Man", "track": 4, "duration": 0, "audio": "aujla-real-bad-man.mp3", "lyrics": "" },
+        { "id": "aujla-aujla-szn-1-5", "title": "Straight Up", "track": 5, "duration": 0, "audio": "aujla-straight-up.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-btfu",
+      "name": "B.T.F.U.",
+      "releaseDate": "15 September 2021",
+      "cover": "btfu.jpg",
+      "songs": [
+        { "id": "aujla-btfu-1", "title": "80 Degrees", "track": 1, "duration": 0, "audio": "aujla-80-degrees.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-2", "title": "Addi Sunni", "track": 2, "duration": 0, "audio": "aujla-addi-sunni.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-3", "title": "Ask About Me", "track": 3, "duration": 0, "audio": "aujla-ask-about-me.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-4", "title": "Boli", "track": 4, "duration": 0, "audio": "aujla-boli.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-5", "title": "Click That B Kickin It", "track": 5, "duration": 0, "audio": "aujla-click-that-b-kickin-it.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-6", "title": "Feel The Flava", "track": 6, "duration": 0, "audio": "aujla-feel-the-flava.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-7", "title": "Ford", "track": 7, "duration": 0, "audio": "aujla-ford.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-8", "title": "Here & There", "track": 8, "duration": 0, "audio": "aujla-here-and-there.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-9", "title": "It Ain't Legal", "track": 9, "duration": 0, "audio": "aujla-it-aint-legal.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-10", "title": "Itz A Hustle", "track": 10, "duration": 0, "audio": "aujla-itz-a-hustle.mp3", "lyrics": "" },
+        { "id": "aujla-btfu-11", "title": "Sharab", "track": 11, "duration": 0, "audio": "aujla-sharab.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-four-me",
+      "name": "Four Me",
+      "releaseDate": "26 June 2024",
+      "cover": "four-me.jpg",
+      "songs": [
+        { "id": "aujla-four-me-1", "title": "Antidote", "track": 1, "duration": 0, "audio": "aujla-antidote.mp3", "lyrics": "" },
+        { "id": "aujla-four-me-2", "title": "IDK How", "track": 2, "duration": 0, "audio": "aujla-idk-how.mp3", "lyrics": "" },
+        { "id": "aujla-four-me-3", "title": "Who They?", "track": 3, "duration": 0, "audio": "aujla-who-they.mp3", "lyrics": "" },
+        { "id": "aujla-four-me-4", "title": "Y.D.G.", "track": 4, "duration": 0, "audio": "aujla-ydg.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-four-you",
+      "name": "Four You",
+      "releaseDate": "4 February 2023",
+      "cover": "four-you.jpg",
+      "songs": [
+        { "id": "aujla-four-you-1", "title": "52 Bars", "track": 1, "duration": 0, "audio": "aujla-52-bars.mp3", "lyrics": "" },
+        { "id": "aujla-four-you-2", "title": "Fallin Apart", "track": 2, "duration": 0, "audio": "aujla-fallin-apart.mp3", "lyrics": "" },
+        { "id": "aujla-four-you-3", "title": "Take It Easy", "track": 3, "duration": 0, "audio": "aujla-take-it-easy.mp3", "lyrics": "" },
+        { "id": "aujla-four-you-4", "title": "Yeah Naah", "track": 4, "duration": 0, "audio": "aujla-yeah-naah.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-making-memories",
+      "name": "Making Memories",
+      "releaseDate": "18 August 2023",
+      "cover": "making-memories.jpg",
+      "songs": [
+        { "id": "aujla-making-memories-1", "title": "Admirin' You", "track": 1, "duration": 0, "audio": "aujla-admirin-you.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-2", "title": "Bachke Bachke", "track": 2, "duration": 0, "audio": "aujla-bachke-bachke.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-3", "title": "Champion's Anthem", "track": 3, "duration": 0, "audio": "aujla-champions-anthem.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-4", "title": "Jee Ni Lagda", "track": 4, "duration": 0, "audio": "aujla-jee-ni-lagda.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-5", "title": "Softly", "track": 5, "duration": 0, "audio": "aujla-softly.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-6", "title": "Try Me", "track": 6, "duration": 0, "audio": "aujla-try-me.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-7", "title": "What...?", "track": 7, "duration": 0, "audio": "aujla-what.mp3", "lyrics": "" },
+        { "id": "aujla-making-memories-8", "title": "You", "track": 8, "duration": 0, "audio": "aujla-you.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-p-pop-culture",
+      "name": "P-POP CULTURE",
+      "releaseDate": "22 August 2025",
+      "cover": "p-pop-culture.jpg",
+      "songs": [
+        { "id": "aujla-p-pop-culture-1", "title": "7.7 Magnitude", "track": 1, "duration": 0, "audio": "aujla-77-magnitude.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-2", "title": "Boyfriend", "track": 2, "duration": 0, "audio": "aujla-boyfriend.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-3", "title": "Daytona", "track": 3, "duration": 0, "audio": "aujla-daytona.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-4", "title": "For A Reason", "track": 4, "duration": 0, "audio": "aujla-for-a-reason.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-5", "title": "HIM.", "track": 5, "duration": 0, "audio": "aujla-him.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-6", "title": "I Really Do...", "track": 6, "duration": 0, "audio": "aujla-i-really-do.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-7", "title": "I'ma Do My Thiiing", "track": 7, "duration": 0, "audio": "aujla-ima-do-my-thiiing.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-8", "title": "MF Gabhru!", "track": 8, "duration": 0, "audio": "aujla-mf-gabhru.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-9", "title": "P-POP CULTURE", "track": 9, "duration": 0, "audio": "aujla-p-pop-culture.mp3", "lyrics": "" },
+        { "id": "aujla-p-pop-culture-10", "title": "You're U Tho", "track": 10, "duration": 0, "audio": "aujla-youre-u-tho.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-street-dreams",
+      "name": "Street Dreams",
+      "releaseDate": "16 February 2024",
+      "cover": "street-dreams.jpg",
+      "songs": [
+        { "id": "aujla-street-dreams-1", "title": "100 Million", "track": 1, "duration": 0, "audio": "aujla-100-million.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-2", "title": "Hisaab", "track": 2, "duration": 0, "audio": "aujla-hisaab.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-3", "title": "Nothing Lasts", "track": 3, "duration": 0, "audio": "aujla-nothing-lasts.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-4", "title": "Straight Ballin'", "track": 4, "duration": 0, "audio": "aujla-straight-ballin.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-5", "title": "Tareefan", "track": 5, "duration": 0, "audio": "aujla-tareefan.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-6", "title": "Top Class / Overseas", "track": 6, "duration": 0, "audio": "aujla-top-class-overseas.mp3", "lyrics": "" },
+        { "id": "aujla-street-dreams-7", "title": "Yaad", "track": 7, "duration": 0, "audio": "aujla-yaad.mp3", "lyrics": "" }
+      ]
+    },
+    {
+      "id": "aujla-way-ahead",
+      "name": "Way Ahead",
+      "releaseDate": "10 May 2022",
+      "cover": "way-ahead.jpg",
+      "songs": [
+        { "id": "aujla-way-ahead-1", "title": "Game Over", "track": 1, "duration": 0, "audio": "aujla-game-over.mp3", "lyrics": "" },
+        { "id": "aujla-way-ahead-2", "title": "Gangsta", "track": 2, "duration": 0, "audio": "aujla-gangsta.mp3", "lyrics": "" },
+        { "id": "aujla-way-ahead-3", "title": "Oouuu", "track": 3, "duration": 0, "audio": "aujla-oouuu.mp3", "lyrics": "" },
+        { "id": "aujla-way-ahead-4", "title": "They Know", "track": 4, "duration": 0, "audio": "aujla-they-know.mp3", "lyrics": "" },
+        { "id": "aujla-way-ahead-5", "title": "Unreachable", "track": 5, "duration": 0, "audio": "aujla-unreachable.mp3", "lyrics": "" }
+      ]
+    }
+  ]
+}
