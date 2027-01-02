@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dev's Punjabi Playlist</title>
+    <script>
+        (function() {
+            // Route by screen width. 768px is the mobile/desktop breakpoint.
+            var isMobile = window.innerWidth < 768;
+            window.location.replace(isMobile ? 'mobile/index.html' : 'desktop/index.html');
+        })();
+    </script>
     <style>
         body {
             margin: 0;
@@ -24,6 +31,6 @@
 </head>
 <body>
     <h1>Dev's Punjabi Playlist</h1>
-    <p>Coming soon.</p>
+    <p>Loading...</p>
 </body>
 </html>
